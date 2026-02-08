@@ -1,0 +1,52 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: wheat;
+}
+
+.admission-hero {
+   
+    background-image: url(../assets/admis.webp);
+    background-size: cover;
+    background-position: center;
+    
+    color: rgb(201, 245, 1);
+    padding: 60px 20px;
+    text-align: center;
+}
+.admission-content {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.card {
+    background: #ffcc00;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+    color: #003366;
+}
+
+.apply-box {
+    text-align: center;
+    background: #003366;
+    color: white;
+    padding: 40px;
+    border-radius: 6px;
+}
+
+.apply-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 30px;
+    background: #ffcc00;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+}

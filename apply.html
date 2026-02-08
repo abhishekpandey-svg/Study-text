@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admission Application Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url(assets/formbg.png);
+        }
+        .form-container {
+            width: 400px;
+            margin: 40px auto;
+            background: linear-gradient(180deg,#F6C453,#E8A800);
+
+            padding: 55px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+        }
+        h2 {
+            color: #1A1A1A;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 10px;
+            background-color: #FFF8E1;
+           
+        }
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background: #111111;
+            color: #FFCC00;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #000000;
+        }
+    </style>
+</head>
+<script>
+const form = document.getElementById("admissionForm");
+const successMsg = document.getElementById("successMsg");
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const formData = new FormData(form);
+
+  const googleSheetURL = "https://docs.google.com/spreadsheets/d/1kmUe9zKM25V3NFUQsB49-HSbRr0poWgiYvgI9v5EnhM/edit?usp=sharing";
+
+  fetch(googleSheetURL, {
+    method: "POST",
+    body: formData
+  })
+  .then(res => res.text())
+  .then(data => {
+    form.style.display = "none";     // hide form
+    successMsg.style.display = "block"; // show success message
+  })
+  .catch(err => {
+    alert("❌ Error submitting form. Try again.");
+  });
+});
+</script>
+
+<body>
+
+
+<div class="form-container">
+    <h2>Admission Application Form</h2>
+
+ <form id="admissionForm">
+
+        <label>Full Name</label>
+        <input type="text" name="fullname" placeholder="Full Name" required>
+
+        <label>Date of Birth</label>
+        <input type="date" name="dob" required>
+
+        <label>Gender</label>
+        <select name="gender" required>
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+
+        <label>Course Applying For</label>
+        <select name="course" required>
+            <option value="">Select Course</option>
+            <option>Bachelor of Science</option>
+            <option>Bachelor of Arts</option>
+            <option>Bachelor of Commerce</option>
+            <option>Master Program</option>
+        </select>
+
+        <label>Address</label>
+        <textarea name="address" rows="3" >Address</textarea>
+
+        <label>Upload Documents</label>
+        <input type="file" name="documents">
+
+        <button type="submit">Apply for Admission</button>
+    </form>
+    <p id="successMsg" style="display:none; color:green; font-weight:bold; text-align:center;">
+  ✅ Application submitted successfully!
+</p>
+
+</div>
+
+</body>
+</html>
